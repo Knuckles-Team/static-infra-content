@@ -3,7 +3,7 @@
 Three bundled catalogs map onto the medulla geospatial-v1 vocabulary: every
 datacenter record becomes one :Datacenter, every dam one :Dam, every
 submarine cable one :SubmarineCable (MEDULLA-GEOSPATIAL-R001), through each
-stream's `ontology_class` hint — never by re-declaring the class here. The
+stream's `ontology_class` hint — never by redeclaring the class here. The
 resolver boundary is `scion_sdk.geospatial.resolve_ontology_class` (SCION-
 SOURCE-INGEST-R018): it resolves the twenty geospatial-v1 classes and
 refuses every other hint, and these three classes are among them, so the

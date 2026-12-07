@@ -28,7 +28,7 @@ to the reads.
 
 ## Cross-repo seams
 
-- Binds the medulla contract `specs/geospatial-world-model/contracts/connector-geospatial-mapping.md` (MEDULLA-GEOSPATIAL-R001 vocabulary, MEDULLA-GEOSPATIAL-R002 shapes): the three streams map onto classes the vocabulary declares, positions are fixes, license terms ride the evidence spine, and the connector never re-declares a domain class.
+- Binds the medulla contract `specs/geospatial-world-model/contracts/connector-geospatial-mapping.md` (MEDULLA-GEOSPATIAL-R001 vocabulary, MEDULLA-GEOSPATIAL-R002 shapes): the three streams map onto classes the vocabulary declares, positions are fixes, license terms ride the evidence spine, and the connector never redeclares a domain class.
 - Binds the scion-sdk contract `specs/scion-source-ingest/contracts/geospatial-live-feed.md` (SCION-SOURCE-INGEST-R018/R018.1): the resolver boundary `resolve_ontology_class` (the twenty classes, every other hint refused) is why the mappings are declared through `ontology_class` hints; the ethics line (no person class, no natural-person subject) is stated in the prompts, the skill and this spec.
 
 ## Scope

@@ -128,7 +128,9 @@ def test_every_catalog_carries_its_credit_line() -> None:
         document = json.loads((DATA_DIR / file_name).read_text(encoding="utf-8"))
         credit = document["credit"]
         assert isinstance(credit, str) and credit.strip()
-    cables = json.loads((DATA_DIR / "submarine-cables.json").read_text(encoding="utf-8"))
+    cables = json.loads(
+        (DATA_DIR / "submarine-cables.json").read_text(encoding="utf-8")
+    )
     assert "TeleGeography" in cables["credit"]
     assert "CC BY-NC-SA" in cables["credit"]
     for file_name in ("datacenters.json", "dams.json"):
@@ -149,7 +151,7 @@ def test_the_ontology_declares_only_sync_bookkeeping() -> None:
         ":SubmarineCable a owl:Class",
         ":Person a owl:Class",
     ):
-        assert domain_class not in body, f"the connector re-declares {domain_class}"
+        assert domain_class not in body, f"the connector redeclares {domain_class}"
 
 
 # spec: CONN-STATIC-INFRA-CONTENT-R004
@@ -166,7 +168,7 @@ def test_the_connector_never_tracks_a_person() -> None:
         document = json.loads(prompt_path.read_text(encoding="utf-8"))
         never = document["agent"]["guardrails"]["never"]
         assert any("natural person" in line for line in never), prompt_path
-    skill = (
-        PKG / "skills" / "static-infra-content-operations" / "SKILL.md"
-    ).read_text(encoding="utf-8")
+    skill = (PKG / "skills" / "static-infra-content-operations" / "SKILL.md").read_text(
+        encoding="utf-8"
+    )
     assert "never natural persons" in skill

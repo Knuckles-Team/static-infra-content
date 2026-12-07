@@ -31,4 +31,4 @@
 
 <https://knuckles-team.github.io/ontology/connector/static-infra-content> a owl:Ontology ;
     rdfs:label "Static Infra Content Connector Ontology" ;
-    rdfs:comment "static-infra-content's own sync-lifecycle bookkeeping. The three domain classes (Datacenter, Dam, SubmarineCable) belong to medulla's geospatial-v1 vocabulary and are mapped through the source declarations, never re-declared here." .
+    rdfs:comment "static-infra-content's own sync-lifecycle bookkeeping. The three domain classes (Datacenter, Dam, SubmarineCable) belong to medulla's geospatial-v1 vocabulary and are mapped through the source declarations, never redeclared here." .
