@@ -30,11 +30,10 @@ class Api:
     def _read(self, file_name: str, catalog: str) -> dict[str, Any]:
         """One bundled catalog, read as the snapshot holds it."""
         document = json.loads((self._data_dir / file_name).read_text(encoding="utf-8"))
-        if (
-            not isinstance(document, dict)
-            or not isinstance(document.get("records"), list)
+        if not isinstance(document, dict) or not isinstance(
+            document.get("records"), list
         ):
-            raise ValueError(f"the bundled {catalog} catalog is malformed")
+            raise TypeError(f"the bundled {catalog} catalog is malformed")
         records = document["records"]
         return {
             "catalog": catalog,
