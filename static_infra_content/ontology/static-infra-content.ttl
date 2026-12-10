@@ -1,0 +1,34 @@
+@prefix : <https://knuckles-team.github.io/ontology/connector/static-infra-content#> .
+@prefix core: <https://knuckles-team.github.io/ontology/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# static-infra-content ontology — this connector's OWN admin/lifecycle record.
+# It does NOT redeclare the geospatial domain classes: its three streams map
+# onto medulla's geospatial-v1 :Datacenter, :Dam and :SubmarineCable
+# (geospatial-v1.ttl, MEDULLA-GEOSPATIAL-R001) through the `ontology_class`
+# hints in `static_infra_content/connector_sources.py` — never by duplicating
+# the classes here. See the binding contracts: medulla
+# specs/geospatial-world-model/contracts/connector-geospatial-mapping.md and
+# scion-sdk specs/scion-source-ingest/contracts/geospatial-live-feed.md.
+#
+# Ethics boundary: these catalogs describe INFRASTRUCTURE ORGANIZATIONS only —
+# dam operators and cable owners are organizations, never natural persons; no
+# stream maps onto a person class and no record names a natural person as its
+# subject (CONN-STATIC-INFRA-CONTENT-R004).
+
+:StaticInfraSyncRun a owl:Class ;
+    rdfs:subClassOf core:Event ;
+    rdfs:label "Static Infra Sync Run" ;
+    rdfs:comment "One bounded sweep of a bundled static-infrastructure catalog: a durable record of the ask and its checkpoint, not the ingested data itself." .
+
+:syncsCatalog a owl:ObjectProperty ;
+    rdfs:label "syncs catalog" ;
+    rdfs:comment "Links a StaticInfraSyncRun to the bundled catalog it swept (datacenters, dams, submarine-cables)." ;
+    rdfs:domain :StaticInfraSyncRun ;
+    rdfs:range xsd:string .
+
+<https://knuckles-team.github.io/ontology/connector/static-infra-content> a owl:Ontology ;
+    rdfs:label "Static Infra Content Connector Ontology" ;
+    rdfs:comment "static-infra-content's own sync-lifecycle bookkeeping. The three domain classes (Datacenter, Dam, SubmarineCable) belong to medulla's geospatial-v1 vocabulary and are mapped through the source declarations, never redeclared here." .
