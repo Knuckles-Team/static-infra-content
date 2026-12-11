@@ -8,3 +8,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. One task pe
 - [x] T002 [US2] CONN-STATIC-INFRA-CONTENT-R002 Three declared source mappings onto `:Datacenter`, `:Dam` and `:SubmarineCable`, with credit lines.
 - [x] T003 [US2] CONN-STATIC-INFRA-CONTENT-R003 The ontology declares lifecycle bookkeeping only.
 - [x] T004 [US3] CONN-STATIC-INFRA-CONTENT-R004 The ethics boundary: infrastructure organizations, never natural persons.
+- [x] T005 [US1] CONN-STATIC-INFRA-CONTENT-R005 Serve the scion-sdk 0.16 line: move the pin, relock, and bind the test.
