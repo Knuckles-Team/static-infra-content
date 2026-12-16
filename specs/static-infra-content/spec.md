@@ -26,6 +26,34 @@ are the ingestion path: bounded sweeps and durable receipts ride the SDK
 source lifecycle (SCION-SOURCE-INGEST-R001), with no connector-side change
 to the reads.
 
+## Cross-connector use cases
+
+The onboarding video family follows the fleet's shared video pattern: every connector commits its own narration source and digest record, the explainer-video production skill renders it offline, and the hosting rule owned in pipelines publishes it as a release asset. The competency questions below answer the family's own surface; no cross-connector join enters the source.
+
+### CQ-1 What does the connector video state?
+
+- Join keys: none — the narration source joins no ontology classes; the scene content digest is the family's only identity.
+- OWL: none — the family declares no properties and enters no vocabulary; the words are prose, not triples.
+- SHACL: none — no shapes are declared; the bound test holds the JSON shape and the sentence ceilings instead.
+- UQL: none — no graph queries exist; the surface is the README embed and the release asset.
+- Source: `docs/video/script.json` — one sentence per beat; every sentence echoes a beat of this repository's README and the bound test proves the grounding.
+
+### CQ-2 Where does the video publish and who hosts it?
+
+- Join keys: none — publication joins no classes; the release asset URL is the stable identity.
+- OWL: none — the hosting rule declares no ontology; it is a publication policy.
+- SHACL: none — the release procedure gates the assets, not a graph; the bound test holds the embed vectors.
+- UQL: none — no graph queries exist; consumers read the README link.
+- Hosting rule: pipelines' video hosting rule (cited in prose above) — the video publishes as a release asset of the dedicated immutable `video-<version>` release; the Pages deploy carries zero video bytes.
+
+### CQ-3 When does the video re-render?
+
+- Join keys: none — the re-render rule keys on the scene content digest alone.
+- OWL: none — the digest is a hash of the committed JSON, not an ontology record.
+- SHACL: none — the digest check in the bound test is the only shape the record holds.
+- UQL: none — no graph queries exist; the suite reads the record directly.
+- Digest: the scene content digest recorded in `docs/video/digest.json` is the SHA-256 of the canonical JSON of the two scene sources, hashed in name order.
+
 ## Cross-repo seams
 
 - Binds the medulla contract `specs/geospatial-world-model/contracts/connector-geospatial-mapping.md` (MEDULLA-GEOSPATIAL-R001 vocabulary, MEDULLA-GEOSPATIAL-R002 shapes): the three streams map onto classes the vocabulary declares, positions are representative points, license terms ride the evidence spine, and the connector never redeclares a domain class.
@@ -102,3 +130,5 @@ A steward checks that no stream or field names a natural person.
 - The catalogs are finite snapshots; the maintainers re-bundle them deliberately.
 - The SDK resolver boundary accepts the three class hints.
 - The retention window is a governed engine fact, not connector code.
+
+Cross-repo ID: PIPE-PAGES-R071 (pipelines' video hosting rule — the release-asset publication of CONN-STATIC-INFRA-CONTENT-R007; it resolves against pipelines' main when its hosting PR merges).

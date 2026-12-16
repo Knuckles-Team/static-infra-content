@@ -6,6 +6,9 @@
 
 > MCP connector for bundled static-infrastructure catalogs.
 
+**Narrated overview:** [watch the video (about a minute)](https://github.com/Knuckles-Team/static-infra-content/releases/download/video-0.1.0/final.mp4) ·
+[poster frame](https://github.com/Knuckles-Team/static-infra-content/releases/download/video-0.1.0/poster.png)
+
 ## Overview
 
 The SDK serves everything over MCP: tools, prompts, skills, ontology resources and the declared ingest sources.
