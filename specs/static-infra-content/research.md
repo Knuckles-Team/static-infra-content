@@ -73,3 +73,4 @@ Governing spec: [spec.md](spec.md). Plan: [plan.md](plan.md).
 - R-5: `spec.md` and `plan.md` described the catalog compilation and a skipped dam shape; no code or test in this repository backs it. The edge case is removed. Closed by: CONN-STATIC-INFRA-CONTENT-R001
 - R-6: `plan.md` named an internal source project and its files; those names are removed. Closed by: CONN-STATIC-INFRA-CONTENT-R002
 R-7: The cited cross-repo rows `MEDULLA-GEOSPATIAL-*` and `SCION-SOURCE-INGEST-*` are absent from the local medulla and scion-sdk spec trees, and the installed scion-sdk has no `geospatial` module. Closed by: decided D-5
+- The hosting rule and the digest reference implementation are owned in pipelines (PIPE-PAGES-R071): CONN-STATIC-INFRA-CONTENT-R006 and CONN-STATIC-INFRA-CONTENT-R007 consume them by reference; this connector commits the scene sources, the digest record and the README embed.
